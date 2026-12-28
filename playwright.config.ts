@@ -33,7 +33,7 @@ export default defineConfig({
     // 7. Shared browser settings
     use: {
         baseURL: selectedEnvironment.baseURL,
-        headless: false,
+        headless: process.env.CI === 'true',
         screenshot: 'only-on-failure',
         video: 'off',
         trace: 'retain-on-failure',
