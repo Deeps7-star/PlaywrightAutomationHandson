@@ -16,7 +16,7 @@ export class S1_BasicFormElementsPage {
 
 // 3. NAVIGATION
     async navigateToBasicFormElementsPage() {
-        await this.page.goto('/test-data/preview.html');
+        await this.page.goto('/preview.html');
     }
 
 //4. PAGE ACTIONS
