@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automation Practice Playground</title>
+
+<!--
+============================================================================
+AUTOMATION PRACTICE PLAYGROUND
+Purpose:
+Practice Selenium WebDriver, Playwright, Cypress, Robot Framework,
+XPath, CSS Selectors, Waits, Dynamic Elements, iFrames, Alerts,
+Shadow DOM, Tables, Hover, Keyboard Actions and more.
+============================================================================
+-->
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f8;
+    padding:20px;
+    color:#333;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.section{
+    background:#fff;
+    padding:20px;
+    margin-bottom:25px;
+    border-radius:10px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+.section h2{
+    margin-bottom:20px;
+    color:#0b5ed7;
+}
+
+.card{
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:15px;
+    margin-top:10px;
+}
+
+input,
+textarea,
+select,
+button{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none;
+}
+
+.spinner{
+    width:50px;
+    height:50px;
+    border:6px solid #ddd;
+    border-top:6px solid #0b5ed7;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    display:none;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th,
+table td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:left;
+}
+
+table th{
+    background:#0b5ed7;
+    color:white;
+}
+
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:none;
+    background:rgba(0,0,0,0.6);
+}
+
+.modal-content{
+    background:white;
+    width:300px;
+    margin:10% auto;
+    padding:20px;
+    border-radius:8px;
+}
+
+.drop-zone{
+    border:3px dashed #0b5ed7;
+    height:120px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:15px;
+}
+
+.drag-item{
+    width:120px;
+    padding:15px;
+    background:#0b5ed7;
+    color:white;
+    text-align:center;
+    cursor:grab;
+}
+
+.menu{
+    position:relative;
+    width:200px;
+    background:#333;
+    color:white;
+    padding:12px;
+}
+
+.submenu{
+    display:none;
+    position:absolute;
+    top:45px;
+    left:0;
+    width:200px;
+    background:#555;
+}
+
+.submenu div{
+    padding:10px;
+}
+
+.menu:hover .submenu{
+    display:block;
+}
+
+.tooltip-container{
+    position:relative;
+    display:inline-block;
+}
+
+.tooltip{
+    display:none;
+    position:absolute;
+    top:30px;
+    left:0;
+    background:black;
+    color:white;
+    padding:5px;
+    border-radius:5px;
+    white-space:nowrap;
+}
+
+.tooltip-container:hover .tooltip{
+    display:block;
+}
+
+.long-space{
+    height:1200px;
+}
+
+.resizable{
+    width:200px;
+    height:120px;
+    resize:both;
+    overflow:auto;
+    border:2px solid #333;
+    padding:10px;
+}
+
+.nested-level-1 .nested-level-2 .nested-level-3 .nested-level-4 span{
+    color:red;
+    font-weight:bold;
+}
+
+.custom-dropdown{
+    border:1px solid #ccc;
+    padding:10px;
+    cursor:pointer;
+}
+
+.custom-options{
+    border:1px solid #ccc;
+}
+
+.custom-options div{
+    padding:10px;
+    cursor:pointer;
+}
+
+.custom-options div:hover{
+    background:#eee;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 id="mainHeading" data-testid="main-heading">
+Automation Practice Playground
+</h1>
+
+<!-- ========================================================================= -->
+<!-- SECTION 1 : BASIC FORM ELEMENTS -->
+<!-- Locator Practice:
+ID, name, class, placeholder, aria-label, CSS selectors
+============================================================================= -->
+
+<div class="section" id="section-basic-elements">
+
+<h2>Section 1: Basic Form Elements</h2>
+
+<div class="card">
+
+<form id="basicForm">
+
+<input
+type="text"
+id="textInput"
+class="input-field"
+name="username"
+placeholder="Enter Username"
+data-testid="username-input"
+aria-label="Username Input"
+/>
+
+<input
+type="password"
+id="passwordInput"
+class="input-field"
+name="password"
+placeholder="Enter Password"
+data-testid="password-input"
+aria-label="Password Input"
+/>
+
+<input
+type="email"
+id="emailInput"
+name="email"
+placeholder="Enter Email"
+data-testid="email-input"
+aria-label="Email Input"
+/>
+
+<input
+type="tel"
+id="phoneInput"
+name="phone"
+placeholder="Enter Phone Number"
+data-testid="phone-input"
+aria-label="Phone Input"
+/>
+
+<textarea
+id="messageTextarea"
+name="message"
+placeholder="Enter Message"
+data-testid="message-textarea"
+aria-label="Message Textarea"
+></textarea>
+
+<button id="submitBtn" type="submit">Submit</button>
+
+<button id="resetBtn" type="reset">Reset</button>
+
+<p id="formSuccessMessage" role="status" aria-live="polite"></p>
+
+</form>
+
+</div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 2 : BUTTON INTERACTIONS -->
+<!-- Useful for:
+Click, Double Click, Right Click, Waits
+============================================================================= -->
+
+<div class="section" id="section-buttons">
+
+<h2>Section 2: Button Interactions</h2>
+
+<div class="card">
+
+<button id="normalClickBtn">Normal Click</button>
+
+<button id="doubleClickBtn">Double Click Me</button>
+
+<button id="rightClickBtn">Right Click Me</button>
+
+<button id="disabledBtn" disabled>Disabled Button</button>
+
+<button id="delayedEnableBtn" disabled>
+Button Enabled After Delay
+</button>
+
+<button id="changeTextBtn">
+Click To Change Text
+</button>
+
+<p id="buttonResult"></p>
+
+</div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 3 : CHECKBOXES & RADIO BUTTONS -->
+<!-- Useful for:
+Checkbox selection, radio selection, hidden text
+============================================================================= -->
+
+<div class="section" id="section-checkboxes">
+
+<h2>Section 3: Checkboxes and Radio Buttons</h2>
+
+<div class="card">
+
+<label>
+<input type="checkbox" class="languageCheckbox">
+Java
+</label>
+
+<label>
+<input type="checkbox" class="languageCheckbox">
+Python
+</label>
+
+<label>
+<input type="checkbox" class="languageCheckbox">
+JavaScript
+</label>
+
+<label>
+<input type="checkbox" id="selectAllCheckbox">
+Select All
+</label>
+
+<hr>
+
+<label>
+<input type="radio" name="experience" value="junior">
+Junior
+</label>
+
+<label>
+<input type="radio" name="experience" value="senior">
+Senior
+</label>
+
+<hr>
+
+<label>
+<input type="checkbox" id="revealTextCheckbox">
+Reveal Hidden Text
+</label>
+
+<p id="hiddenText" class="hidden">
+Hidden text is now visible.
+</p>
+
+</div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 4 : DROPDOWNS -->
+<!-- Useful for:
+Select dropdowns, custom dropdowns, dynamic dropdowns
+============================================================================= -->
+
+<div class="section" id="section-dropdowns">
+
+<h2>Section 4: Dropdowns</h2>
+
+<div class="card">
+
+<select id="countryDropdown">
+<option>India</option>
+<option>UK</option>
+<option>USA</option>
+</select>
+
+<select id="multiSelectDropdown" multiple>
+<option>Selenium</option>
+<option>Playwright</option>
+<option>Robot Framework</option>
+<option>Cypress</option>
+</select>
+
+<div id="customDropdown" class="custom-dropdown">
+Select Framework
+</div>
+
+<div id="customOptions" class="custom-options hidden">
+<div>Selenium</div>
+<div>Playwright</div>
+<div>Cypress</div>
+</div>
+
+<select id="dynamicDropdown"></select>
+
+</div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 5 : LOCATOR PRACTICE -->
+<!-- Useful for:
+XPath parent/child/sibling axes, CSS nesting
+============================================================================= -->
+
+<div class="section" id="section-locators">
+
+<h2>Section 5: Locator Practice</h2>
+
+<div class="nested-level-1" id="parentContainer">
+
+<div class="nested-level-2">
+
+<div class="nested-level-3">
+
+<div class="nested-level-4">
+
+<span
+id="deepNestedElement"
+class="deep-class"
+name="deepElement"
+data-testid="deep-element"
+aria-label="Deep Nested Element">
+
+Deep Nested Element
+
+</span>
+
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 6 : DYNAMIC CONTENT -->
+<!-- Useful for:
+Explicit waits, stale elements, dynamic text
+============================================================================= -->
+
+<div class="section" id="section-dynamic-content">
+
+<h2>Section 6: Dynamic Content</h2>
+
+<div class="card">
+
+<button id="showDelayedElementBtn">
+Show Element After Delay
+</button>
+
+<div id="delayedElement" class="hidden">
+I appeared after delay.
+</div>
+
+<button id="hideElementBtn">
+Hide Element
+</button>
+
+<div id="hideTarget">
+Hide Me
+</div>
+
+<button id="changeDynamicTextBtn">
+Change Text
+</button>
+
+<p id="dynamicText">
+Original Dynamic Text
+</p>
+
+<button id="counterBtn">
+Increase Counter
+</button>
+
+<p id="counterValue">0</p>
+
+</div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 7 : WAITS & SYNCHRONIZATION -->
+<!-- Useful for:
+Spinners, loading states, progress bars
+============================================================================= -->
+
+<div class="section" id="section-waits">
+
+<h2>Section 7: Waits and Synchronization</h2>
+
+<div class="card">
+
+<button id="loadingBtn">
+Start Loading
+</button>
+
+<div class="spinner" id="loadingSpinner"></div>
+
+<progress id="progressBar" value="0" max="100"></progress>
+
+<p id="loadingMessage"></p>
+
+</div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 8 : TABLE AUTOMATION -->
+<!-- Useful for:
+Table traversal, sorting, searching
+============================================================================= -->
+
+<div class="section" id="section-table">
+
+<h2>Section 8: Table Automation</h2>
+
+<div class="card">
+
+<input
+type="text"
+id="tableSearch"
+placeholder="Search Employee"
+/>
+
+<button id="sortSalaryBtn">
+Sort By Salary
+</button>
+
+<table id="employeeTable">
+
+<thead>
+
+<tr>
+<th>Name</th>
+<th>Department</th>
+<th>Role</th>
+<th>Salary</th>
+</tr>
+
+</thead>
+
+<tbody id="tableBody">
+
+<tr>
+<td>Alice</td>
+<td>QA</td>
+<td>SDET</td>
+<td>60000</td>
+</tr>
+
+<tr>
+<td>Bob</td>
+<td>Development</td>
+<td>Engineer</td>
+<td>80000</td>
+</tr>
+
+<tr>
+<td>Charlie</td>
+<td>QA</td>
+<td>Automation Engineer</td>
+<td>70000</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<button id="prevPageBtn">Previous</button>
+<button id="nextPageBtn">Next</button>
+
+</div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 9 : ALERTS -->
+<!-- Useful for:
+Alert handling, prompt handling, confirm handling
+============================================================================= -->
+
+<div class="section" id="section-alerts">
+
+<h2>Section 9: Alerts</h2>
+
+<div class="card">
+
+<button onclick="alert('Simple Alert Triggered')">
+Simple Alert
+</button>
+
+<button onclick="confirm('Do you confirm this action?')">
+Confirmation Alert
+</button>
+
+<button onclick="prompt('Enter your name')">
+Prompt Alert
+</button>
+
+</div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 10 : MODALS -->
+<!-- Useful for:
+Popup handling
+============================================================================= -->
+
+<div class="section" id="section-modal">
+
+<h2>Section 10: Modals</h2>
+
+<div class="card">
+
+<button id="openModalBtn">
+Open Modal
+</button>
+
+</div>
+</div>
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<p>This is a modal popup.</p>
+
+<button id="closeModalBtn">
+Close Modal
+</button>
+
+</div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 11 : IFRAME -->
+<!-- Useful for:
+Switch to frame automation
+============================================================================= -->
+
+<div class="section" id="section-iframe">
+
+<h2>Section 11: iFrame</h2>
+
+<iframe
+id="practiceIframe"
+width="100%"
+height="220"
+
+srcdoc='
+<html>
+<body style="font-family:Arial;padding:20px;">
+<h3>Inside iFrame</h3>
+
+<input type="text" id="iframeTextInput"/>
+
+<button id="iframeButton">
+iFrame Button
+</button>
+
+</body>
+</html>
+'>
+
+</iframe>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 12 : SHADOW DOM -->
+<!-- Useful for:
+Shadow root automation
+============================================================================= -->
+
+<div class="section" id="section-shadow-dom">
+
+<h2>Section 12: Shadow DOM</h2>
+
+<custom-shadow-component></custom-shadow-component>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 13 : DRAG & DROP -->
+<!-- Useful for:
+Action chains
+============================================================================= -->
+
+<div class="section" id="section-drag-drop">
+
+<h2>Section 13: Drag and Drop</h2>
+
+<div class="card">
+
+<div
+id="dragItem"
+class="drag-item"
+draggable="true">
+
+Drag Me
+
+</div>
+
+<div id="dropZone" class="drop-zone">
+Drop Here
+</div>
+
+<p id="dropResult"></p>
+
+</div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 14 : HOVER -->
+<!-- Useful for:
+Mouse hover actions
+============================================================================= -->
+
+<div class="section" id="section-hover">
+
+<h2>Section 14: Hover Elements</h2>
+
+<div class="menu">
+
+Hover Menu
+
+<div class="submenu">
+
+<div>Submenu Item 1</div>
+<div>Submenu Item 2</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 15 : TOOLTIP -->
+<!-- Useful for:
+Tooltip handling
+============================================================================= -->
+
+<div class="section" id="section-tooltip">
+
+<h2>Section 15: Tooltip</h2>
+
+<div class="tooltip-container">
+
+Hover Me
+
+<div class="tooltip">
+Tooltip Text Appears Here
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 16 : FILE UPLOAD -->
+<!-- Useful for:
+Upload file automation
+============================================================================= -->
+
+<div class="section" id="section-upload">
+
+<h2>Section 16: File Upload</h2>
+
+<input type="file" id="fileUpload">
+
+<p id="uploadedFileName"></p>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 17 : DOWNLOAD -->
+<!-- Useful for:
+File download validation
+============================================================================= -->
+
+<div class="section" id="section-download">
+
+<h2>Section 17: Download</h2>
+
+<button id="downloadFileBtn">
+Download Text File
+</button>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 18 : HIDDEN ELEMENTS -->
+<!-- Useful for:
+Hidden element interaction
+============================================================================= -->
+
+<div class="section" id="section-hidden">
+
+<h2>Section 18: Hidden Elements</h2>
+
+<button id="revealHiddenBtn">
+Reveal Hidden Button
+</button>
+
+<button id="hiddenButton" class="hidden">
+Hidden Button
+</button>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 19 : SCROLL TESTING -->
+<!-- Useful for:
+Scroll into view
+============================================================================= -->
+
+<div class="section" id="section-scroll">
+
+<h2>Section 19: Scroll Testing</h2>
+
+<div class="long-space"></div>
+
+<button id="scrollTargetBtn">
+Reached Scroll Target
+</button>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 20 : MULTIPLE WINDOWS -->
+<!-- Useful for:
+Window/tab handling
+============================================================================= -->
+
+<div class="section" id="section-multiple-windows">
+
+<h2>Section 20: Multiple Windows</h2>
+
+<button id="newTabBtn">
+Open New Browser Tab
+</button>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 21 : AUTHENTICATION -->
+<!-- Useful for:
+Login flow testing
+============================================================================= -->
+
+<div class="section" id="section-authentication">
+
+<h2>Section 21: Authentication Simulation</h2>
+
+<div class="card">
+
+<input
+type="text"
+id="loginUsername"
+placeholder="admin"
+/>
+
+<input
+type="password"
+id="loginPassword"
+placeholder="password"
+/>
+
+<button id="loginBtn">
+Login
+</button>
+
+<div id="dashboard" class="hidden">
+
+<h3>Dashboard</h3>
+
+<p>Login Successful</p>
+
+</div>
+
+</div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 22 : STALE ELEMENT -->
+<!-- Useful for:
+StaleElementReferenceException practice
+============================================================================= -->
+
+<div class="section" id="section-stale-element">
+
+<h2>Section 22: Stale Element Simulation</h2>
+
+<div id="staleContainer">
+
+<button id="replaceDomBtn">
+Replace DOM Element
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 23 : DYNAMIC LIST -->
+<!-- Useful for:
+Dynamic element automation
+============================================================================= -->
+
+<div class="section" id="section-dynamic-list">
+
+<h2>Section 23: Dynamic List</h2>
+
+<input
+type="text"
+id="listInput"
+placeholder="Enter item"
+/>
+
+<button id="addListItemBtn">
+Add Item
+</button>
+
+<ul id="dynamicList"></ul>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 24 : NETWORK DELAY -->
+<!-- Useful for:
+API delay simulation
+============================================================================= -->
+
+<div class="section" id="section-network-delay">
+
+<h2>Section 24: Network Delay Simulation</h2>
+
+<button id="simulateApiBtn">
+Simulate API Call
+</button>
+
+<p id="apiResult"></p>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 25 : RANDOM FAIL -->
+<!-- Useful for:
+Flaky test simulation
+============================================================================= -->
+
+<div class="section" id="section-random-fail">
+
+<h2>Section 25: Random Fail Elements</h2>
+
+<button id="randomResultBtn">
+Generate Random Result
+</button>
+
+<p id="randomResultText"></p>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 26 : KEYBOARD ACTIONS -->
+<!-- Useful for:
+Keyboard automation
+============================================================================= -->
+
+<div class="section" id="section-keyboard">
+
+<h2>Section 26: Keyboard Actions</h2>
+
+<input
+type="text"
+id="keyboardInput"
+placeholder="Press Enter, Tab or Arrow Keys"
+/>
+
+<p id="keyboardResult"></p>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 27 : SLIDER -->
+<!-- Useful for:
+Slider automation
+============================================================================= -->
+
+<div class="section" id="section-slider">
+
+<h2>Section 27: Slider Element</h2>
+
+<input
+type="range"
+min="0"
+max="100"
+value="50"
+id="rangeSlider"
+/>
+
+<p id="sliderValue"></p>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 28 : DATE PICKER -->
+<!-- Useful for:
+Date selection automation
+============================================================================= -->
+
+<div class="section" id="section-date-picker">
+
+<h2>Section 28: Date Picker</h2>
+
+<input type="date" id="datePicker">
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 29 : RESIZABLE -->
+<!-- Useful for:
+Resizable UI handling
+============================================================================= -->
+
+<div class="section" id="section-resizable">
+
+<h2>Section 29: Resizable Element</h2>
+
+<div class="resizable">
+Resize This Box
+</div>
+
+</div>
+
+<!-- ========================================================================= -->
+<!-- SECTION 30 : COMPLEX DOM -->
+<!-- Useful for:
+Complex XPath traversal
+============================================================================= -->
+
+<div class="section" id="section-complex-dom">
+
+<h2>Section 30: Complex DOM Structure</h2>
+
+<div class="level1">
+
+<div class="level2">
+
+<div class="level3">
+
+<div class="level4">
+
+<button id="complexDomButton">
+Complex DOM Button
+</button>
+
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+
+/* =========================================================================
+SECTION 1 : BASIC FORM ELEMENTS
+============================================================================ */
+
+const basicForm = document.getElementById("basicForm");
+const formSuccessMessage = document.getElementById("formSuccessMessage");
+
+basicForm.addEventListener("submit", function(event) {
+
+    // Stop the browser from refreshing the page
+    event.preventDefault();
+
+    formSuccessMessage.innerText = "Form submitted successfully!";
+    formSuccessMessage.style.color = "green";
+
+});
+
+basicForm.addEventListener("reset", function() {
+
+    // Clear the success message when the form is reset
+    formSuccessMessage.innerText = "";
+
+});
+
+/* =========================================================================
+SECTION 2 : BUTTON INTERACTIONS
+============================================================================ */
+
+document.getElementById("normalClickBtn")
+.addEventListener("click",function(){
+
+    document.getElementById("buttonResult")
+    .innerText="Normal Click Successful";
+
+});
+
+document.getElementById("doubleClickBtn")
+.addEventListener("dblclick",function(){
+
+    document.getElementById("buttonResult")
+    .innerText="Double Click Successful";
+
+});
+
+document.getElementById("rightClickBtn")
+.addEventListener("contextmenu",function(e){
+
+    e.preventDefault();
+
+    document.getElementById("buttonResult")
+    .innerText="Right Click Successful";
+
+});
+
+setTimeout(function(){
+
+    document.getElementById("delayedEnableBtn")
+    .disabled=false;
+
+},3000);
+
+document.getElementById("changeTextBtn")
+.addEventListener("click",function(){
+
+    this.innerText="Button Text Changed";
+
+});
+
+/* =========================================================================
+SECTION 3 : CHECKBOXES
+============================================================================ */
+
+document.getElementById("selectAllCheckbox")
+.addEventListener("change",function(){
+
+    document.querySelectorAll(".languageCheckbox")
+    .forEach(cb=>{
+
+        cb.checked=this.checked;
+
+    });
+
+});
+
+document.getElementById("revealTextCheckbox")
+.addEventListener("change",function(){
+
+    document.getElementById("hiddenText")
+    .classList.toggle("hidden");
+
+});
+
+/* =========================================================================
+SECTION 4 : DROPDOWNS
+============================================================================ */
+
+document.getElementById("customDropdown")
+.addEventListener("click",function(){
+
+    document.getElementById("customOptions")
+    .classList.toggle("hidden");
+
+});
+
+document.querySelectorAll("#customOptions div")
+.forEach(function(option){
+
+    option.addEventListener("click",function(){
+
+        document.getElementById("customDropdown")
+        .innerText=this.innerText;
+
+    });
+
+});
+
+const browsers=[
+"Chrome",
+"Firefox",
+"Edge",
+"Safari"
+];
+
+browsers.forEach(function(browser){
+
+    let option=document.createElement("option");
+
+    option.text=browser;
+
+    document.getElementById("dynamicDropdown")
+    .appendChild(option);
+
+});
+
+/* =========================================================================
+SECTION 6 : DYNAMIC CONTENT
+============================================================================ */
+
+document.getElementById("showDelayedElementBtn")
+.addEventListener("click",function(){
+
+    setTimeout(function(){
+
+        document.getElementById("delayedElement")
+        .classList.remove("hidden");
+
+    },2000);
+
+});
+
+document.getElementById("hideElementBtn")
+.addEventListener("click",function(){
+
+    document.getElementById("hideTarget")
+    .remove();
+
+});
+
+document.getElementById("changeDynamicTextBtn")
+.addEventListener("click",function(){
+
+    document.getElementById("dynamicText")
+    .innerText="Dynamic Text Updated";
+
+});
+
+let counter=0;
+
+document.getElementById("counterBtn")
+.addEventListener("click",function(){
+
+    counter++;
+
+    document.getElementById("counterValue")
+    .innerText=counter;
+
+});
+
+/* =========================================================================
+SECTION 7 : WAITS
+============================================================================ */
+
+document.getElementById("loadingBtn")
+.addEventListener("click",function(){
+
+    const spinner=document.getElementById("loadingSpinner");
+
+    spinner.style.display="block";
+
+    let progress=0;
+
+    const interval=setInterval(function(){
+
+        progress+=10;
+
+        document.getElementById("progressBar")
+        .value=progress;
+
+        if(progress>=100){
+
+            clearInterval(interval);
+
+            spinner.style.display="none";
+
+            document.getElementById("loadingMessage")
+            .innerText="Loading Complete";
+
+        }
+
+    },300);
+
+});
+
+/* =========================================================================
+SECTION 8 : TABLE
+============================================================================ */
+
+document.getElementById("tableSearch")
+.addEventListener("keyup",function(){
+
+    let value=this.value.toLowerCase();
+
+    document.querySelectorAll("#tableBody tr")
+    .forEach(function(row){
+
+        row.style.display=
+        row.innerText.toLowerCase().includes(value)
+        ? ""
+        : "none";
+
+    });
+
+});
+
+document.getElementById("sortSalaryBtn")
+.addEventListener("click",function(){
+
+    let rows=Array.from(
+        document.querySelectorAll("#tableBody tr")
+    );
+
+    rows.sort(function(a,b){
+
+        return Number(a.cells[3].innerText)
+        - Number(b.cells[3].innerText);
+
+    });
+
+    rows.forEach(function(row){
+
+        document.getElementById("tableBody")
+        .appendChild(row);
+
+    });
+
+});
+
+/* =========================================================================
+SECTION 10 : MODAL
+============================================================================ */
+
+document.getElementById("openModalBtn")
+.addEventListener("click",function(){
+
+    document.getElementById("modal")
+    .style.display="block";
+
+});
+
+document.getElementById("closeModalBtn")
+.addEventListener("click",function(){
+
+    document.getElementById("modal")
+    .style.display="none";
+
+});
+
+/* =========================================================================
+SECTION 12 : SHADOW DOM
+============================================================================ */
+
+class CustomShadowComponent extends HTMLElement{
+
+    constructor(){
+
+        super();
+
+        const shadow=this.attachShadow({
+            mode:"open"
+        });
+
+        shadow.innerHTML=`
+
+            <div>
+
+                <label id="shadowLabel">
+                Shadow Label
+                </label>
+
+                <input
+                type="text"
+                id="shadowInput"
+                placeholder="Shadow Input">
+
+                <button id="shadowButton">
+                Shadow Button
+                </button>
+
+            </div>
+
+        `;
+    }
+}
+
+customElements.define(
+"custom-shadow-component",
+CustomShadowComponent
+);
+
+/* =========================================================================
+SECTION 13 : DRAG & DROP
+============================================================================ */
+
+const dragItem=document.getElementById("dragItem");
+
+dragItem.addEventListener("dragstart",function(e){
+
+    e.dataTransfer.setData(
+    "text",
+    "dragItem"
+    );
+
+});
+
+const dropZone=document.getElementById("dropZone");
+
+dropZone.addEventListener("dragover",function(e){
+
+    e.preventDefault();
+
+});
+
+dropZone.addEventListener("drop",function(e){
+
+    e.preventDefault();
+
+    document.getElementById("dropResult")
+    .innerText="Drop Successful";
+
+});
+
+/* =========================================================================
+SECTION 16 : FILE UPLOAD
+============================================================================ */
+
+document.getElementById("fileUpload")
+.addEventListener("change",function(){
+
+    if(this.files.length>0){
+
+        document.getElementById("uploadedFileName")
+        .innerText=this.files[0].name;
+
+    }
+
+});
+
+/* =========================================================================
+SECTION 17 : DOWNLOAD
+============================================================================ */
+
+document.getElementById("downloadFileBtn")
+.addEventListener("click",function(){
+
+    const blob=new Blob(
+    ["Automation Practice Playground File"],
+    {
+        type:"text/plain"
+    });
+
+    const link=document.createElement("a");
+
+    link.href=URL.createObjectURL(blob);
+
+    link.download="practice-file.txt";
+
+    link.click();
+
+});
+
+/* =========================================================================
+SECTION 18 : HIDDEN ELEMENTS
+============================================================================ */
+
+document.getElementById("revealHiddenBtn")
+.addEventListener("click",function(){
+
+    document.getElementById("hiddenButton")
+    .classList.remove("hidden");
+
+});
+
+/* =========================================================================
+SECTION 20 : MULTIPLE WINDOWS
+============================================================================ */
+
+document.getElementById("newTabBtn")
+.addEventListener("click",function(){
+
+    window.open(
+    "https://example.com",
+    "_blank"
+    );
+
+});
+
+/* =========================================================================
+SECTION 21 : AUTHENTICATION
+============================================================================ */
+
+document.getElementById("loginBtn")
+.addEventListener("click",function(){
+
+    const username=
+    document.getElementById("loginUsername").value;
+
+    const password=
+    document.getElementById("loginPassword").value;
+
+    if(
+        username==="admin"
+        &&
+        password==="password"
+    ){
+
+        document.getElementById("dashboard")
+        .classList.remove("hidden");
+
+    }
+    else{
+
+        alert("Invalid Credentials");
+
+    }
+
+});
+
+/* =========================================================================
+SECTION 22 : STALE ELEMENT
+============================================================================ */
+
+document.getElementById("replaceDomBtn")
+.addEventListener("click",function(){
+
+    document.getElementById("staleContainer")
+    .innerHTML=
+    "<button id='newDomButton'>New Replaced Button</button>";
+
+});
+
+/* =========================================================================
+SECTION 23 : DYNAMIC LIST
+============================================================================ */
+
+document.getElementById("addListItemBtn")
+.addEventListener("click",function(){
+
+    const value=
+    document.getElementById("listInput").value;
+
+    const li=document.createElement("li");
+
+    li.innerText=value;
+
+    document.getElementById("dynamicList")
+    .appendChild(li);
+
+});
+
+/* =========================================================================
+SECTION 24 : NETWORK DELAY
+============================================================================ */
+
+document.getElementById("simulateApiBtn")
+.addEventListener("click",function(){
+
+    document.getElementById("apiResult")
+    .innerText="Loading...";
+
+    setTimeout(function(){
+
+        document.getElementById("apiResult")
+        .innerText="API Response Received";
+
+    },3000);
+
+});
+
+/* =========================================================================
+SECTION 25 : RANDOM FAIL
+============================================================================ */
+
+document.getElementById("randomResultBtn")
+.addEventListener("click",function(){
+
+    const result=Math.random()>0.5;
+
+    document.getElementById("randomResultText")
+    .innerText=
+    result
+    ? "SUCCESS"
+    : "FAILURE";
+
+});
+
+/* =========================================================================
+SECTION 26 : KEYBOARD ACTIONS
+============================================================================ */
+
+document.getElementById("keyboardInput")
+.addEventListener("keydown",function(e){
+
+    document.getElementById("keyboardResult")
+    .innerText=
+    "Key Pressed : "+e.key;
+
+});
+
+/* =========================================================================
+SECTION 27 : SLIDER
+============================================================================ */
+
+document.getElementById("rangeSlider")
+.addEventListener("input",function(){
+
+    document.getElementById("sliderValue")
+    .innerText=
+    "Slider Value : "+this.value;
+
+});
+
+</script>
+
+</body>
+</html>

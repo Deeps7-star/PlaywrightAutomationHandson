@@ -1,0 +1,32 @@
+{
+  "validUsers": [
+    {
+      "username": "testuser",
+      "password": "testpassword",
+      "email": "testuser@example.com",
+      "phoneNumber": "1234567890",
+      "message": "This is a test message."
+    },
+    {
+      "username": "user2",
+      "password": "testpassword",
+      "email": "user2@example.com",
+      "phoneNumber": "1234567890",
+      "message": "This is a test message."
+    },
+    {
+      "username": "user3",
+      "password": "testpassword",
+      "email": "user3@example.com",
+      "phoneNumber": "1234567890",
+      "message": "This is a test message."
+    }
+  ],
+  "invalidUser": {
+    "username": "invaliduser",
+    "password": "invalidpassword",
+    "email": "invaliduser@example.com",
+    "phoneNumber": "0987654321",
+    "message": "This is an invalid test message."
+  }
+}
