@@ -26,10 +26,9 @@ test.describe('S1_BasicFormElements Test Suite', () => {
             await basicFormElementsPage.clickSubmitButton();
             await basicFormElementsPage.verifySuccessMessage();
 
-            await captureScreenshot(basicFormElementsPage.page, `form-submission-${user.username}`);
+           // await captureScreenshot(basicFormElementsPage.page, `form-submission-${user.username}`);
         });
     }
-
 
     // TC02: Verify reset button functionality
     test('TC02 - Verify reset button functionality',async ({ basicFormElementsPage }) => {
